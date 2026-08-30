@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.2 Generación de textos e imágenes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const slides = [
+    // ---------- 1. PORTADA ----------
+    { tipo: 'portada' },
+
+    // ---------- 2. INDICE ----------
+    {
+        titulo: 'Índice',
+        num: '2 / 22',
+        body: `<div class="columns" style="font-size:17px;line-height:2.3;">
+            <div><strong style="color:#3d5a96;">1. Generar contenido con IA</strong><br>
+            <strong style="color:#3d5a96;">2. Generar textos</strong><br>
+            <strong style="color:#3d5a96;">3. Prompt para textos</strong><br>
+            <strong style="color:#3d5a96;">4. Generar imágenes</strong><br>
+            <strong style="color:#3d5a96;">5. Prompt para imágenes</strong></div>
+            <div><strong style="color:#3d5a96;">6. Ejemplos prácticos</strong><br>
+            - Cafetería<br>
+            - Tienda de ropa<br>
+            - Comida a domicilio<br>
+            - Reparaciones<br>
+            - Papelería<br>
+            - Negocio en línea<br><br>
+            <strong style="color:#3d5a96;">7. Combinar texto e imagen</strong><br>
+            <strong style="color:#3d5a96;">8. Verificar y mejorar</strong><br>
+            <strong style="color:#3d5a96;">9. Actividad</strong></div>
+        </div>`
+    },
+
+    // ---------- 3. UNIDAD 2 ----------
+    {
+        titulo: '1. La unidad 2 en contexto',
+        num: '3 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Ya definiste tu <strong>negocio</strong> y tu <strong>público objetivo</strong> (tema 2.1). Ahora viene el corazón de la campaña: <strong>generar el contenido</strong> que vas a publicar.</p>
+        <div class="elemento-card"><span class="letra">1</span><strong>Definir negocio</strong> y público objetivo <em>(ya lo hiciste)</em>.</div>
+        <div class="elemento-card"><span class="letra">2</span><strong>Generar textos e imágenes</strong> con IA (este tema).</div>
+        <div class="elemento-card"><span class="letra">3</span><strong>Diseñar contenido</strong> para redes sociales.</div>
+        <div class="elemento-card"><span class="letra">4</span><strong>Armar la campaña final</strong> del proyecto.</div>`
+    },
+
+    // ---------- 4. GENERAR CONTENIDO ----------
+    {
+        titulo: '2. ¿Qué es generar contenido con IA?',
+        num: '4 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Generar contenido con IA es <strong>pedirle a una herramienta que cree textos o imágenes</strong> a partir de una instrucción clara (un <strong>prompt</strong>).</p>
+        <div class="columns">
+            <div><div class="block block-blue"><div class="block-title">Textos</div>
+            <ul style="font-size:15px;margin:0;">
+                <li>Anuncios y eslóganes</li>
+                <li>Publicaciones para redes</li>
+                <li>Descripciones de producto</li>
+                <li>Mensajes a clientes</li>
+            </ul></div></div>
+            <div><div class="block block-pink"><div class="block-title">Imágenes</div>
+            <ul style="font-size:15px;margin:0;">
+                <li>Logos y banners</li>
+                <li>Fotos de producto</li>
+                <li>Publicidad visual</li>
+                <li>Ilustraciones para publicaciones</li>
+            </ul></div></div>
+        </div>
+        <div class="block block-vino" style="margin-top:15px;"><div class="block-title">Importante</div>
+        El contenido que generes <strong>siempre se revisa</strong> y se ajusta a tu realidad antes de publicarse.</div>`
+    },
+
+    // ---------- 5. GENERAR TEXTOS ----------
+    {
+        titulo: '3. Generar textos con IA',
+        num: '5 / 22',
+        body: `<div class="block block-blue"><div class="block-title">¿Para qué te sirve?</div>
+        Redacta en segundos borradores de anuncios, descripciones y publicaciones que tú <strong>revisas y mejoras</strong>.</div>
+        <div class="block"><div class="block-title">Tipos de texto que puedes pedir</div>
+        <span class="tag">Anuncio</span> <span class="tag">Publicación de red social</span> <span class="tag">Descripción de producto</span> <span class="tag">Mensaje de bienvenida</span> <span class="tag">Slogan</span> <span class="tag">Llamada a la acción</span></div>
+        <div class="block block-pink"><div class="block-title">Regla</div>
+        Pide siempre el <strong>tono</strong>, el <strong>público</strong> y el <strong>formato</strong> que necesitas.</div>`
+    },
+
+    // ---------- 6. PROMPT TEXTO ----------
+    {
+        titulo: '3.1 Estructura del prompt para textos',
+        num: '6 / 22',
+        body: `<div class="formula">Escribe un <span>tipo de texto</span> para <span>público</span>, con tono <span>tono</span>, que destaque <span>beneficio</span> y cierre con <span>llamada a la acción</span></div>
+        <div class="block block-blue"><div class="block-title">Prompt completo</div>
+        <em>"Escribe un anuncio para [negocio] dirigido a [público]. Tono [amigable, formal, divertido]. Destaca el beneficio: [beneficio]. Debe tener máximo 3 frases y cerrar con la llamada: 'Visítanos en [dirección]'."</em></div>
+        <div class="block"><div class="block-title">Consejo</div>
+        Pide <strong>3 versiones</strong> del mismo texto y elige la mejor, o combínalas.</div>`
+    },
+
+    // ---------- 7. GENERAR IMAGENES ----------
+    {
+        titulo: '4. Generar imágenes con IA',
+        num: '7 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Las herramientas de IA <strong>crean imágenes a partir de una descripción</strong>. Puedes usarlas para dar identidad visual a tu campaña.</p>
+        <div class="tool-card"><span class="logo logo-chatgpt">ChatGPT</span> — genera imágenes y las edita dentro del chat.</div>
+        <div class="tool-card"><span class="logo logo-gemini">Gemini</span> — genera imágenes desde la descripción que escribes.</div>
+        <div class="tool-card"><span class="logo logo-claude">Claude</span> — puede proponerte ideas visuales y textos.</div>
+        <div class="block block-vino"><div class="block-title">Recuerda</div>
+        Elige herramientas <strong>gratuitas y disponibles</strong> para ti; lo importante es la calidad del prompt, no la herramienta.</div>`
+    },
+
+    // ---------- 8. PROMPT IMAGEN ----------
+    {
+        titulo: '4.1 Estructura del prompt para imágenes',
+        num: '8 / 22',
+        body: `<div class="formula">Dibuja <span>tema</span> con estilo <span>estilo</span>, colores <span>colores</span>, incluye <span>detalles</span>, formato <span>horizontal/vertical</span></div>
+        <div class="block block-blue"><div class="block-title">Prompt completo</div>
+        <em>"Crea una imagen para publicidad: una taza de café humeante sobre una mesa de madera, estilo minimalista, colores cálidos, luz natural de mañana, formato cuadrado para redes sociales. Sin texto."</em></div>
+        <div class="block"><div class="block-title">Detalles que mejoran la imagen</div>
+        <span class="tag">Estilo</span> <span class="tag">Colores</span> <span class="tag">Iluminación</span> <span class="tag">Fondo</span> <span class="tag">Formato</span> <span class="tag">Sin texto</span></div>`
+    },
+
+    // ---------- 9. EJEMPLO 1 ----------
+    {
+        titulo: '5.1 Ejemplo: Texto para anuncio de cafetería',
+        num: '9 / 22',
+        body: `<div class="example-box">
+            <h4>☕ Anuncio "El Rincón"</h4>
+            <p style="font-size:14px;color:#666;">Texto corto para redes sociales de una cafetería.</p>
+            <div class="prompt">"Escribe un anuncio para una cafetería, dirigido a profesionistas de 22 a 40 años que trabajan cerca. Tono amigable. Destaca: café de especialidad y buen internet. Máximo 3 frases. Cierra con 'Te esperamos en El Rincón'."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;">"Café de especialidad, internet rápido y un lugar cómodo para tu junta de las 10. Para quienes trabajan cerca. ¡Te esperamos en El Rincón!"</p></div>
+        </div>`
+    },
+
+    // ---------- 10. EJEMPLO 2 ----------
+    {
+        titulo: '5.2 Ejemplo: Imagen de producto de ropa',
+        num: '10 / 22',
+        body: `<div class="example-box">
+            <h4>👕 Imagen "Moda Joven"</h4>
+            <p style="font-size:14px;color:#666;">Descripción para generar una imagen de producto.</p>
+            <div class="prompt">"Crea una imagen de publicidad para una tienda de ropa juvenil: una playera moderna sobre fondo de color coral, estilo fotografía de catálogo, iluminación suave, formato vertical para stories. Sin texto ni personas."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;">Una imagen de playera con fondo de color uniforme, lista para acompañar la publicación: <em>"Armá tu look sin gastar de más"</em>.</p></div>
+        </div>`
+    },
+
+    // ---------- 11. EJEMPLO 3 ----------
+    {
+        titulo: '5.3 Ejemplo: Comida a domicilio',
+        num: '11 / 22',
+        body: `<div class="example-box">
+            <h4>🍲 Texto + imagen "Doña Chuy"</h4>
+            <p style="font-size:14px;color:#666;">Un mensaje completo para la campaña de comida casera.</p>
+            <div class="prompt">"Escribe una publicación para comida casera a domicilio, público: adultos que trabajan todo el día. Tono cálido y familiar. Resalta: comida recién hecha y entrega a domicilio. Termina con: 'Pide por WhatsApp'. También dame la descripción de una imagen para acompañarla."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;"><strong>Texto:</strong> "¿Sin tiempo de cocinar? Comida casera, recién hecha y en tu puerta. Como la de tu mamá. ¡Pide por WhatsApp!"<br>
+            <strong>Imagen:</strong> "Plato de comida casera sobre mantel, estilo hogareño, luz cálida, formato cuadrado, sin texto."</p></div>
+        </div>`
+    },
+
+    // ---------- 12. EJEMPLO 4 ----------
+    {
+        titulo: '5.4 Ejemplo: Reparaciones',
+        num: '12 / 22',
+        body: `<div class="example-box">
+            <h4>🔧 Imagen "Reparaciones Rápidas"</h4>
+            <p style="font-size:14px;color:#666;">Imagen para el servicio de reparación a domicilio.</p>
+            <div class="prompt">"Crea una imagen para publicidad de un servicio de reparación de electrodomésticos: un técnico con uniforme reparando una lavadora en una casa, estilo fotografía realista, colores azul y blanco, luz natural, formato cuadrado. Sin texto."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;">Una imagen que transmite confianza y trabajo profesional, ideal para acompañar el mensaje: <em>"Reparamos en tu casa, el mismo día."</em></p></div>
+        </div>`
+    },
+
+    // ---------- 13. EJEMPLO 5 ----------
+    {
+        titulo: '5.5 Ejemplo: Papelería',
+        num: '13 / 22',
+        body: `<div class="example-box">
+            <h4>📚 Texto "Papelería Escolar"</h4>
+            <p style="font-size:14px;color:#666;">Campaña para el regreso a clases.</p>
+            <div class="prompt">"Escribe 3 frases cortas para una papelería en el regreso a clases, público: padres de familia de 25 a 45 años. Tono cercano. Destaca: todo en un solo lugar y precios justos."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;">1) "Todo lo que tu hijo necesita para la escuela, en un solo lugar."<br>
+            2) "Útiles, mochilas y copias a precio justo, cerquita de tu casa."<br>
+            3) "Prepara el regreso a clases sin estrés. ¡Visítanos!"</p></div>
+        </div>`
+    },
+
+    // ---------- 14. EJEMPLO 6 ----------
+    {
+        titulo: '5.6 Ejemplo: Negocio en línea',
+        num: '14 / 22',
+        body: `<div class="example-box">
+            <h4>💻 Texto + imagen "Clases en línea"</h4>
+            <p style="font-size:14px;color:#666;">Contenido completo para el servicio de clases de matemáticas.</p>
+            <div class="prompt">"Genera el texto de una publicación para clases de matemáticas en línea, público: padres de estudiantes de secundaria. Tono claro y confiable. Resalta: clases personalizadas y sin salir de casa. Y describe una imagen acorde, estilo educativo, colores azul y verde, sin texto."</div>
+            <div class="resultado"><div class="r-title">Resultado que obtienes</div>
+            <p style="font-size:13px;margin:0;"><strong>Texto:</strong> "Matemáticas sin miedo. Clases personalizadas, en línea y al ritmo de tu hijo."<br>
+            <strong>Imagen:</strong> "Mesa con cuaderno, lápiz y una laptop con un alumno en clase en línea, estilo limpio y ordenado."</p></div>
+        </div>`
+    },
+
+    // ---------- 15. COMBINAR TEXTO E IMAGEN ----------
+    {
+        titulo: '6. Combinar texto e imagen',
+        num: '15 / 22',
+        body: `<p style="font-size:16px;line-height:1.8;">Una buena publicación combina <strong>un texto claro y una imagen coherente</strong>. Ambos deben hablar del mismo mensaje.</p>
+        <div class="columns">
+            <div><div class="block block-vino"><div class="block-title">Mal combinado</div>
+            <p style="font-size:14px;margin:0;">Texto: "Oferta de café" + imagen de una lavadora. <em style="color:#666;">Confunde a tu público.</em></p></div></div>
+            <div><div class="block block-blue"><div class="block-title">Bien combinado</div>
+            <p style="font-size:14px;margin:0;">Texto: "Café listo en 5 minutos" + imagen de una taza humeante. <em style="color:#666;">Refuerza el mensaje.</em></p></div></div>
+        </div>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Consejo</div>
+        Pide a la IA el <strong>texto y la descripción de la imagen en el mismo prompt</strong> para que sean coherentes.</div>`
+    },
+
+    // ---------- 16. MEJORAR RESULTADOS ----------
+    {
+        titulo: '6.1 Mejora tus resultados iterando',
+        num: '16 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Primer intento</div>
+        "Escribe un anuncio para mi tienda."</div>
+        <div class="block"><div class="block-title">Resultado genérico</div>
+        "Gran tienda con excelentes productos." <em style="color:#666;">No conecta con nadie.</em></div>
+        <div class="block block-blue"><div class="block-title">Iteración 1</div>
+        "Hazlo para estudiantes de 15 a 25 años, tono divertido."</div>
+        <div class="block block-blue"><div class="block-title">Iteración 2</div>
+        "Ahora destaca el precio accesible y cierra con 'Visítanos en el centro'."</div>
+        <div class="block block-pink"><div class="block-title">Regla</div>
+        <strong>No te quedes con la primera respuesta.</strong> Pide cambios: otro tono, otra longitud, otro beneficio.</div>`
+    },
+
+    // ---------- 17. VERIFICAR ----------
+    {
+        titulo: '7. Verificar antes de publicar',
+        num: '17 / 22',
+        body: `<div class="block block-vino"><div class="block-title">Cuidado</div>
+        La IA puede <strong>inventar datos</strong>: direcciones, teléfonos, promociones, horarios o precios falsos. Nunca la copies sin revisar.</div>
+        <p style="margin-top:20px;font-size:16px;"><strong>Qué debes verificar siempre:</strong></p>
+        <ul style="font-size:15px;">
+            <li><span class="check">✔</span> <strong>Datos reales:</strong> dirección, teléfono, horario, precios.</li>
+            <li><span class="check">✔</span> <strong>Promociones</strong> que sí puedas cumplir.</li>
+            <li><span class="check">✔</span> <strong>Ortografía y claridad</strong> del texto.</li>
+            <li><span class="check">✔</span> Que la <strong>imagen</strong> sea apropiada y no ofenda.</li>
+            <li><span class="check">✔</span> Que <strong>texto e imagen</strong> sean coherentes.</li>
+        </ul>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Regla</div>
+        <strong>La IA propone, tú apruebas.</strong></div>`
+    },
+
+    // ---------- 18. BUENAS PRACTICAS ----------
+    {
+        titulo: '8. Buenas prácticas',
+        num: '18 / 22',
+        body: `<ul style="font-size:16px;line-height:2.4;">
+            <li><strong>Da contexto al prompt:</strong> negocio, público y beneficio.</li>
+            <li><strong>Pide formatos claros:</strong> "máximo 3 frases", "para redes", "sin texto".</li>
+            <li><strong>Pide varias opciones</strong> y elige la mejor.</li>
+            <li><strong>Itera:</strong> pide cambios de tono, color o extensión.</li>
+            <li><strong>No subas fotos de clientes</strong> sin permiso.</li>
+            <li><strong>No uses nombres ni marcas</strong> de otras empresas sin autorización.</li>
+        </ul>
+        <div class="block center" style="margin-top:25px;"><div class="block-title">Frase del tema</div>
+        <em>"El contenido con IA se crea con el botón 'generar' y se termina con tu revisión."</em></div>`
+    },
+
+    // ---------- 19. ERRORES COMUNES ----------
+    {
+        titulo: '8.1 Errores comunes',
+        num: '19 / 22',
+        body: `<div class="columns">
+            <div><strong style="color:#691b31;">Error</strong>
+            <ul style="font-size:15px;">
+                <li>Publicar sin revisar los datos.</li>
+                <li>Prompts vagos: "haz algo bonito".</li>
+                <li>Quedarse con la primera respuesta.</li>
+                <li>Usar imagen y texto sin relación.</li>
+                <li>Subir logos o marcas ajenas.</li>
+            </ul></div>
+            <div><strong style="color:#3d5a96;">Solución</strong>
+            <ul style="font-size:15px;">
+                <li>Revisa dirección, precios y horarios.</li>
+                <li>Describe negocio, público y beneficio.</li>
+                <li>Pide 2 o 3 versiones y mejóralas.</li>
+                <li>Genera ambos en el mismo prompt.</li>
+                <li>Crea tu propia imagen original.</li>
+            </ul></div>
+        </div>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Recuerda</div>
+        <strong>Texto claro + imagen coherente + datos reales</strong> = contenido que funciona.</div>`
+    },
+
+    // ---------- 20. APLICACION ----------
+    {
+        titulo: '8.2 Aplicación práctica con la IA',
+        num: '20 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Prueba con tu negocio</div>
+        Escribe este prompt con el negocio que definiste en el tema 2.1:</div>
+        <div class="example-box" style="margin-top:10px;">
+            <h4>Prompt guía</h4>
+            <div class="prompt">"Para mi negocio [negocio] dirigido a [público], genera:
+            (1) un anuncio de máximo 3 frases,
+            (2) una publicación para redes sociales,
+            (3) la descripción de una imagen coherente.
+            Tono: [elegido]. No inventes precios ni direcciones."</div>
+        </div>
+        <div class="block" style="margin-top:10px;"><div class="block-title">Luego...</div>
+        Revisa, ajusta los datos reales y pide cambios hasta que quede como quieres.</div>`
+    },
+
+    // ---------- 21. ACTIVIDAD ----------
+    {
+        titulo: '9. Actividad práctica',
+        num: '21 / 22',
+        body: `<div class="block block-blue"><div class="block-title">Reto de la semana</div>
+        Con el negocio y el público que definiste, genera el contenido de tu campaña:</div>
+        <ol style="font-size:16px;line-height:2.4;">
+            <li><strong>Escribe 1 anuncio</strong> con la IA (máximo 3 frases).</li>
+            <li><strong>Pide 3 versiones</strong> y mejora la mejor.</li>
+            <li><strong>Genera una imagen</strong> coherente con tu texto.</li>
+            <li><strong>Verifica</strong> todos los datos reales.</li>
+            <li>Guarda texto e imagen listos para tus redes.</li>
+        </ol>
+        <div class="block block-pink" style="margin-top:15px;"><div class="block-title">Entregable sugerido</div>
+        Un anuncio (texto) + una imagen generada, revisados y corregidos.</div>`
+    },
+
+    // ---------- 22. CIERRE ----------
+    {
+        titulo: 'Gracias por su atención',
+        num: '22 / 22',
+        body: `<div class="final">
+            <h2>¡Genera, revisa y mejora!</h2>
+            <p>Textos e imágenes con IA son la materia prima de tu campaña.</p>
+            <p style="margin-top:30px;color:#3d5a96;font-weight:700;">Transforma tu Trabajo y tu Vida con Inteligencia Artificial — ICATHI</p>
+        </div>`
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Transforma tu Trabajo y tu Vida<span>con Inteligencia Artificial</span></h1>' +
+            '<div class="tema-label">Tema:</div>' +
+            '<div class="tema">2.2 Generación de textos<br>e imágenes</div>' +
+            '<div class="instituto">Instituto de Capacitación del Estado de Hidalgo</div>' +
+            '<div class="fecha">' + new Date().getFullYear() + '</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+</body>
+</html>
